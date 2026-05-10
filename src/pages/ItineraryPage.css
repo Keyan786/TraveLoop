@@ -1,0 +1,444 @@
+.itin-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  padding: var(--space-xl);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Header */
+.itin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.itin-header__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.itin-back {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: var(--font-sm);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+
+.itin-back:hover { color: var(--accent-coral); background: var(--accent-coral-light); }
+
+.itin-header h1 { font-size: var(--font-xl); font-weight: 800; }
+.itin-header__sub { font-size: var(--font-xs); color: var(--text-secondary); font-weight: 600; margin-top: 2px; }
+
+/* View toggle */
+.itin-view-toggle {
+  display: flex;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--border-light);
+  overflow: hidden;
+}
+
+.itin-view-toggle button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: none;
+  font-size: var(--font-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.itin-view-toggle button.active {
+  background: var(--accent-coral);
+  color: white;
+}
+
+/* ==================== TIMELINE ==================== */
+.itin-timeline { display: flex; flex-direction: column; gap: var(--space-md); }
+
+/* Day Card */
+.itin-day {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.itin-day--drag-over {
+  box-shadow: 0 0 0 3px var(--accent-coral), var(--shadow-hover);
+  transform: scale(1.01);
+}
+
+.itin-day__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.itin-day__header:hover { background: var(--bg-page); }
+
+.itin-day__grip { color: var(--text-light); cursor: grab; }
+.itin-day__grip:active { cursor: grabbing; }
+
+.itin-day__badge {
+  background: var(--accent-gradient);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.itin-day__info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.itin-day__city {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.itin-day__date {
+  font-size: var(--font-xs);
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.itin-day__meta {
+  display: flex;
+  gap: 4px;
+  font-size: var(--font-xs);
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.itin-day__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.itin-day__actions button {
+  background: none;
+  color: var(--text-light);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.itin-day__actions button:hover { color: var(--accent-coral); background: var(--accent-coral-light); }
+
+/* Day Body */
+.itin-day__body {
+  padding: 0 var(--space-md) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.itin-day__notes {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  background: var(--bg-page);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-sm);
+}
+
+/* Activity Card */
+.itin-act {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-page);
+  border-radius: var(--radius-md);
+  border-left: 3px solid;
+  transition: all var(--transition-fast);
+}
+
+.itin-act:hover { box-shadow: var(--shadow-soft); }
+
+.itin-act__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.itin-act__content { flex: 1; min-width: 0; }
+.itin-act__content h4 { font-size: var(--font-sm); font-weight: 700; margin-bottom: 2px; }
+
+.itin-act__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.itin-act__details span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.itin-act__desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.itin-act__actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.itin-act:hover .itin-act__actions { opacity: 1; }
+
+.itin-act__actions button {
+  background: none;
+  color: var(--text-light);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.itin-act__actions button:hover { color: var(--accent-coral); }
+
+/* Inline Edit */
+.itin-act-edit { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.itin-act-edit__row { display: flex; gap: 8px; flex-wrap: wrap; }
+.itin-act-edit__actions { display: flex; gap: 6px; }
+
+/* Shared Input */
+.itin-input {
+  padding: 8px 12px;
+  font-size: var(--font-sm);
+  font-family: var(--font-family);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+  width: 100%;
+}
+
+.itin-input:focus { border-color: var(--accent-coral); outline: none; }
+.itin-input--sm { width: auto; min-width: 100px; flex: 1; }
+
+/* Icon Buttons */
+.itin-btn-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.itin-btn--save { background: var(--accent-coral); color: white; }
+
+/* Add Activity Button */
+.itin-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  background: none;
+  color: var(--accent-coral);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  font-family: var(--font-family);
+  cursor: pointer;
+  border: 2px dashed var(--border-light);
+  border-radius: var(--radius-md);
+  width: 100%;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.itin-add-btn:hover { border-color: var(--accent-coral); background: var(--accent-coral-light); }
+
+/* Add Activity Form */
+.itin-add-activity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--space-md);
+  background: var(--bg-page);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--accent-coral);
+}
+
+.itin-add-activity__row { display: flex; gap: 8px; flex-wrap: wrap; }
+.itin-add-activity__actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* Add Day */
+.itin-add-day {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  border: 2px solid var(--accent-coral);
+}
+
+.itin-add-day h3 { font-size: var(--font-md); font-weight: 800; margin-bottom: var(--space-md); }
+.itin-add-day__form { display: flex; flex-direction: column; gap: 8px; margin-bottom: var(--space-md); }
+.itin-add-day__actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.itin-add-day-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--bg-secondary);
+  color: var(--accent-coral);
+  font-size: var(--font-md);
+  font-weight: 700;
+  font-family: var(--font-family);
+  border: 2px dashed var(--border-light);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  width: 100%;
+  transition: all var(--transition-fast);
+}
+
+.itin-add-day-btn:hover { border-color: var(--accent-coral); background: var(--accent-coral-light); }
+
+/* ==================== CALENDAR VIEW ==================== */
+.itin-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-md);
+}
+
+.itin-cal-card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.itin-cal-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+
+.itin-cal-card__header {
+  background: var(--accent-gradient);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.itin-cal-card__day { color: white; font-weight: 800; font-size: var(--font-sm); }
+.itin-cal-card__date { color: rgba(255,255,255,0.8); font-size: var(--font-xs); font-weight: 600; }
+
+.itin-cal-card__city {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.itin-cal-card__activities {
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 60px;
+}
+
+.itin-cal-card__empty { font-size: var(--font-xs); color: var(--text-light); text-align: center; padding: var(--space-md) 0; }
+
+.itin-cal-act {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--bg-page);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid;
+  font-size: 12px;
+}
+
+.itin-cal-act__icon { flex-shrink: 0; }
+.itin-cal-act__title { font-weight: 700; font-size: 12px; color: var(--text-primary); }
+.itin-cal-act__time { font-size: 11px; color: var(--text-light); margin-left: 4px; }
+.itin-cal-act__cost { margin-left: auto; font-weight: 700; font-size: 11px; color: var(--card-green-icon); }
+
+.itin-cal-card__footer {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--border-light);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Empty + Skeleton */
+.itin-empty {
+  text-align: center;
+  padding: var(--space-3xl);
+}
+
+.itin-empty span { font-size: 56px; display: block; margin-bottom: var(--space-md); }
+.itin-empty p { color: var(--text-secondary); font-weight: 600; }
+
+.itin-skeleton { display: flex; flex-direction: column; gap: var(--space-lg); padding-top: var(--space-xl); }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .itin-page { padding: var(--space-md); }
+  .itin-header { flex-direction: column; align-items: flex-start; }
+  .itin-day__info { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .itin-day__meta { display: none; }
+  .itin-add-activity__row, .itin-act-edit__row { flex-direction: column; }
+  .itin-input--sm { width: 100%; }
+  .itin-calendar-grid { grid-template-columns: 1fr; }
+}

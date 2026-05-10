@@ -1,0 +1,110 @@
+.budget-overview {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--space-xl);
+}
+
+.budget-overview__content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  margin-top: var(--space-md);
+}
+
+.budget-overview__chart {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+}
+
+.budget-donut { width: 100%; height: 100%; }
+
+.budget-donut__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.budget-donut__percent {
+  font-size: var(--font-xl);
+  font-weight: 800;
+}
+
+.budget-donut__label {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+}
+
+.budget-overview__details { flex: 1; }
+
+.budget-overview__summary {
+  margin-bottom: var(--space-md);
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.budget-overview__legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.budget-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.budget-legend__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-circle);
+  flex-shrink: 0;
+}
+
+.budget-legend__label {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  flex: 1;
+}
+
+.budget-legend__amount {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .budget-overview__content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .budget-overview__chart {
+    margin: 0 auto;
+  }
+}
+
+.budget-overview__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  gap: var(--space-sm);
+}
+
+.budget-overview__empty span {
+  font-size: 36px;
+}
+
+.budget-overview__empty p {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  font-weight: 600;
+}

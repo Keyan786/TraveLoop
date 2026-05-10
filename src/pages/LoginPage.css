@@ -1,0 +1,121 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255, 224, 208, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(200, 230, 255, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(200, 255, 220, 0.3) 0%, transparent 50%),
+    var(--bg-primary);
+}
+
+/* Floating illustrations */
+.auth-page__illustration {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.auth-page__illustration--airplane {
+  top: 8%;
+  left: 5%;
+  animation: float 5s ease-in-out infinite;
+}
+
+.auth-page__illustration--balloon {
+  top: 5%;
+  right: 12%;
+  animation: floatSlow 6s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.auth-page__illustration--palm {
+  bottom: 3%;
+  left: 6%;
+  animation: floatSlow 7s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.auth-page__illustration--suitcase {
+  bottom: 8%;
+  right: 8%;
+  animation: float 5.5s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.auth-page__illustration--compass {
+  top: 45%;
+  right: 5%;
+  animation: floatSlow 6s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+/* Auth card */
+.auth-card {
+  position: relative;
+  z-index: 1;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl) var(--space-xl);
+  box-shadow: var(--shadow-soft);
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.auth-card__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.auth-card__title {
+  font-size: var(--font-2xl);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: var(--space-sm);
+}
+
+.auth-card__subtitle {
+  font-size: var(--font-md);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .auth-page__illustration {
+    opacity: 0.5;
+    transform: scale(0.7);
+  }
+
+  .auth-card {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .auth-card__title {
+    font-size: var(--font-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-page__illustration--compass,
+  .auth-page__illustration--balloon {
+    display: none;
+  }
+
+  .auth-card {
+    padding: var(--space-lg) var(--space-md);
+    border-radius: var(--radius-lg);
+  }
+}

@@ -1,0 +1,25 @@
+.social-login {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.social-login__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.social-login__divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+
+.social-login__divider-text {
+  font-size: var(--font-sm);
+  color: var(--text-light);
+  font-weight: 600;
+  white-space: nowrap;
+}

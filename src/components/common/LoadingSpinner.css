@@ -1,0 +1,44 @@
+.spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-2xl);
+}
+
+.spinner--fullscreen {
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.spinner__icon {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.spinner__svg {
+  width: 100%;
+  height: 100%;
+  animation: spin 1.2s linear infinite;
+}
+
+.spinner__circle {
+  animation: spin 1.2s linear infinite;
+}
+
+.spinner__plane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.spinner__text {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  font-weight: 600;
+}

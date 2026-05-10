@@ -1,0 +1,137 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  font-family: var(--font-family);
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+  position: relative;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Sizes */
+.btn--sm {
+  padding: 8px 20px;
+  font-size: var(--font-sm);
+  border-radius: var(--radius-full);
+}
+
+.btn--md {
+  padding: 12px 28px;
+  font-size: var(--font-md);
+  border-radius: var(--radius-full);
+}
+
+.btn--lg {
+  padding: 16px 36px;
+  font-size: var(--font-lg);
+  border-radius: var(--radius-full);
+}
+
+/* Primary — Coral-to-orange gradient */
+.btn--primary {
+  background: var(--accent-gradient);
+  color: var(--text-white);
+  box-shadow: var(--shadow-button);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--accent-gradient-hover);
+  box-shadow: var(--shadow-button-hover);
+  transform: translateY(-2px);
+}
+
+.btn--primary:active:not(:disabled) {
+  transform: translateY(0px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Secondary — White with border */
+.btn--secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 2px solid var(--border-light);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  border-color: var(--accent-coral);
+  color: var(--accent-coral);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Outline */
+.btn--outline {
+  background: transparent;
+  color: var(--accent-coral);
+  border: 2px solid var(--accent-coral);
+}
+
+.btn--outline:hover:not(:disabled) {
+  background: var(--accent-coral);
+  color: var(--text-white);
+  transform: translateY(-2px);
+}
+
+/* Ghost */
+.btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  color: var(--accent-coral);
+  background: var(--accent-coral-light);
+}
+
+/* Social — for Google button */
+.btn--social {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 2px solid var(--border-light);
+  font-weight: 600;
+}
+
+.btn--social:hover:not(:disabled) {
+  border-color: var(--border-input);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+/* Full width */
+.btn--full {
+  width: 100%;
+}
+
+/* Loading spinner */
+.btn__spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.btn--secondary .btn__spinner,
+.btn--social .btn__spinner {
+  border-color: rgba(0, 0, 0, 0.15);
+  border-top-color: var(--accent-coral);
+}
+
+.btn__icon {
+  display: flex;
+  align-items: center;
+}

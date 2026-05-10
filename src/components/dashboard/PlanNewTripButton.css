@@ -1,0 +1,37 @@
+.plan-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 14px 28px;
+  background: var(--accent-gradient);
+  color: white;
+  font-size: var(--font-md);
+  font-weight: 800;
+  border: none;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-button);
+  cursor: pointer;
+  z-index: 50;
+  transition: all var(--transition-bounce);
+}
+
+.plan-btn:hover {
+  transform: scale(1.06);
+  box-shadow: var(--shadow-button-hover);
+}
+
+.plan-btn:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 768px) {
+  .plan-btn {
+    bottom: 80px;
+    right: 16px;
+    padding: 12px 20px;
+    font-size: var(--font-sm);
+  }
+}

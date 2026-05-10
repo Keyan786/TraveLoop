@@ -1,0 +1,51 @@
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.logo__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo--sm .logo__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.logo--md .logo__icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.logo--lg .logo__icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+.logo__text {
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.logo--sm .logo__text {
+  font-size: var(--font-lg);
+}
+
+.logo--md .logo__text {
+  font-size: var(--font-2xl);
+}
+
+.logo--lg .logo__text {
+  font-size: var(--font-3xl);
+}
+
+.logo__text--accent {
+  color: var(--accent-coral);
+}

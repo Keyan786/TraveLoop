@@ -1,0 +1,37 @@
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-page);
+}
+
+.dashboard__main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+  max-width: 1200px;
+}
+
+.dashboard__bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.dashboard__budget .budget-overview {
+  margin-bottom: 0;
+  height: 100%;
+}
+
+@media (max-width: 1024px) {
+  .dashboard__bottom-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard__main {
+    margin-left: 0;
+    padding: var(--space-md) var(--space-md) 100px;
+  }
+}
